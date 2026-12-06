@@ -113,8 +113,10 @@ data class JalaliDate(
 }
 
 /** Converts Latin digits to Persian digits for display. */
-fun toPersianDigits(value: Number): String {
-    val source = value.toString()
+fun toPersianDigits(value: Number): String = toPersianDigits(value.toString())
+
+/** String overload: converts Latin digits in [source] to Persian digits. */
+fun toPersianDigits(source: String): String {
     val builder = StringBuilder(source.length)
     for (character in source) {
         builder.append(
