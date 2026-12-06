@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لایف‌کور</string>
+    <string name="app_tagline">زندگی، یک روز در یک زمان</string>
+
+    <string name="nav_dashboard">خانه</string>
+    <string name="nav_timeline">برنامه روز</string>
+    <string name="nav_goals">اهداف</string>
+    <string name="nav_history">تاریخچه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="action_add">افزودن</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_close">بستن</string>
+    <string name="action_retry">تلاش دوباره</string>
+    <string name="action_today">امروز</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_manage_activities">مدیریت فعالیت‌ها</string>
+    <string name="action_mark_completed">انجام شد</string>
+    <string name="action_mark_skipped">رد شد</string>
+    <string name="action_mark_pending">بازگرداندن به در انتظار</string>
+    <string name="action_previous_day">روز قبل</string>
+    <string name="action_next_day">روز بعد</string>
+    <string name="action_increase_progress">افزایش پیشرفت</string>
+    <string name="action_decrease_progress">کاهش پیشرفت</string>
+    <string name="action_complete_goal">تکمیل هدف</string>
+    <string name="action_reopen_goal">بازگشایی هدف</string>
+    <string name="action_delete_goal">حذف هدف</string>
+    <string name="action_delete_activity">حذف فعالیت</string>
+    <string name="action_confirm">تأیید</string>
+    <string name="empty_state">چیزی برای نمایش نیست</string>
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="error_generic">خطایی رخ داد. دوباره تلاش کنید.</string>
+    <string name="error_title_required">عنوان فعالیت را وارد کنید.</string>
+    <string name="error_goal_title_required">عنوان هدف را وارد کنید.</string>
+    <string name="error_time_order">زمان پایان باید بعد از زمان شروع باشد.</string>
+    <string name="error_target_positive">مقدار هدف باید بزرگ‌تر از صفر باشد.</string>
+    <string name="delete_activity_title">حذف فعالیت</string>
+    <string name="delete_activity_message">این فعالیت برای همیشه حذف شود؟</string>
+    <string name="delete_goal_title">حذف هدف</string>
+    <string name="delete_goal_message">این هدف برای همیشه حذف شود؟</string>
+</resources>

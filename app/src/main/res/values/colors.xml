@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lifecore_background_light">#F6F7F9</color>
+    <color name="lifecore_background_dark">#111418</color>
+    <color name="lifecore_icon_background">#DCE6EF</color>
+</resources>

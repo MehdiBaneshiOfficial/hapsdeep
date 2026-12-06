@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_title">برنامهٔ ۲۴ ساعته</string>
+    <string name="timeline_now">اکنون</string>
+    <string name="timeline_conflict">تداخل زمانی</string>
+    <string name="timeline_conflict_count">%1$d تداخل</string>
+    <string name="timeline_no_activities">فعالیتی برای نمایش در این روز وجود ندارد.</string>
+    <string name="timeline_legend_completed">انجام‌شده</string>
+    <string name="timeline_legend_pending">در انتظار</string>
+    <string name="timeline_legend_skipped">ردشده</string>
+    <string name="timeline_legend_conflict">تداخل</string>
+
+    <string name="goals_title">اهداف امروز</string>
+    <string name="goals_add">هدف جدید</string>
+    <string name="goals_edit">ویرایش هدف</string>
+    <string name="goals_empty">هدف روزانه‌ای ندارید. یک هدف کوچک برای امروز بسازید.</string>
+    <string name="goal_title">عنوان هدف</string>
+    <string name="goal_title_hint">مثلاً ۳۰ دقیقه پیاده‌روی</string>
+    <string name="goal_description">توضیحات</string>
+    <string name="goal_description_hint">توضیح کوتاه (اختیاری)</string>
+    <string name="goal_target">مقدار هدف (اختیاری)</string>
+    <string name="goal_target_short">هدف: %1$d</string>
+    <string name="goal_progress">پیشرفت: %1$d از %2$d</string>
+    <string name="goal_progress_no_target">پیشرفت: %1$d</string>
+    <string name="goal_completed">تکمیل‌شده</string>
+    <string name="goal_not_completed">در جریان</string>
+    <string name="goal_count">%1$d هدف</string>
+
+    <string name="history_title">تاریخچهٔ فعالیت‌ها</string>
+    <string name="history_today">تاریخچهٔ امروز</string>
+    <string name="history_empty">در این روز فعالیتی ثبت نشده است.</string>
+    <string name="history_completed_count">%1$d انجام‌شده</string>
+    <string name="history_skipped_count">%1$d ردشده</string>
+    <string name="history_pending_count">%1$d در انتظار</string>
+    <string name="history_filter_all">همه</string>
+    <string name="history_filter_completed">انجام‌شده</string>
+    <string name="history_filter_skipped">ردشده</string>
+    <string name="history_future_unavailable">تاریخچه برای روزهای آینده در دسترس نیست.</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_appearance">ظاهر برنامه</string>
+    <string name="settings_theme">تم</string>
+    <string name="settings_theme_system">هماهنگ با سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_language_persian">فارسی</string>
+    <string name="settings_language_note">رابط کاربری در نسخهٔ فعلی فقط فارسی است.</string>
+    <string name="settings_about">دربارهٔ برنامه</string>
+    <string name="settings_version">نسخه</string>
+    <string name="settings_storage">ذخیره‌سازی</string>
+    <string name="settings_storage_value">همهٔ داده‌ها به‌صورت آفلاین روی همین دستگاه ذخیره می‌شوند.</string>
+    <string name="settings_about_text">لایف‌کور یک ابزار ساده و آفلاین برای ثبت فعالیت‌ها، اهداف روزانه و مرور روزهای گذشته است. این نسخه پایهٔ توسعهٔ نسخه‌های بعدی است.</string>
+
+    <string name="time_picker_title">انتخاب ساعت</string>
+    <string name="time_picker_hour">ساعت</string>
+    <string name="time_picker_minute">دقیقه</string>
+    <string name="time_picker_confirm">تأیید</string>
+    <string name="duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="duration_hours">%1$d ساعت</string>
+    <string name="duration_minutes">%1$d دقیقه</string>
+</resources>

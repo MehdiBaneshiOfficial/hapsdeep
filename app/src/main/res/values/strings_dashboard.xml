@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_greeting">امروز</string>
+    <string name="dashboard_progress">پیشرفت امروز</string>
+    <string name="dashboard_completed">انجام‌شده</string>
+    <string name="dashboard_remaining">باقی‌مانده</string>
+    <string name="dashboard_planned_hours">زمان برنامه‌ریزی‌شده</string>
+    <string name="dashboard_next_activity">فعالیت بعدی</string>
+    <string name="dashboard_no_next_activity">فعالیت بعدی برای امروز ثبت نشده است.</string>
+    <string name="dashboard_activity_timeline">برنامه امروز</string>
+    <string name="dashboard_daily_goals">اهداف امروز</string>
+    <string name="dashboard_no_activities">هنوز فعالیتی برای امروز ثبت نشده است.</string>
+    <string name="dashboard_no_goals">هنوز هدفی برای امروز ثبت نشده است.</string>
+    <string name="dashboard_total_activities">از %1$d فعالیت</string>
+    <string name="dashboard_view_all">مشاهده همه</string>
+    <string name="dashboard_date_label">تاریخ شمسی</string>
+    <string name="dashboard_time_label">ساعت</string>
+
+    <string name="activities_title">فعالیت‌ها</string>
+    <string name="activities_add">فعالیت جدید</string>
+    <string name="activities_edit">ویرایش فعالیت</string>
+    <string name="activities_empty">برای امروز فعالیتی ثبت نشده است. با دکمهٔ افزودن شروع کنید.</string>
+    <string name="activities_count">%1$d فعالیت</string>
+    <string name="activity_title">عنوان</string>
+    <string name="activity_description">توضیحات</string>
+    <string name="activity_category">دسته‌بندی</string>
+    <string name="activity_start_time">زمان شروع</string>
+    <string name="activity_end_time">زمان پایان</string>
+    <string name="activity_priority">اولویت</string>
+    <string name="activity_status">وضعیت</string>
+    <string name="activity_title_hint">مثلاً مطالعهٔ فصل سوم</string>
+    <string name="activity_description_hint">توضیح کوتاه (اختیاری)</string>
+    <string name="activity_editor_time_note">فعالیت‌ها باید در همان روز شروع و پایان یابند.</string>
+    <string name="status_pending">در انتظار</string>
+    <string name="status_completed">انجام‌شده</string>
+    <string name="status_skipped">ردشده</string>
+    <string name="priority_low">کم</string>
+    <string name="priority_medium">متوسط</string>
+    <string name="priority_high">زیاد</string>
+    <string name="category_work">کار</string>
+    <string name="category_study">مطالعه</string>
+    <string name="category_programming">برنامه‌نویسی</string>
+    <string name="category_exercise">ورزش</string>
+    <string name="category_sleep">خواب</string>
+    <string name="category_rest">استراحت</string>
+    <string name="category_entertainment">سرگرمی</string>
+    <string name="category_personal">شخصی</string>
+    <string name="category_other">سایر</string>
+</resources>
