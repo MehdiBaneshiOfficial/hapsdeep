@@ -37,7 +37,33 @@ jobs:
         run: chmod +x gradlew
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        # The ubuntu runner image already ships with the Android SDK (ANDROID_HOME
+        # is preset and licenses are accepted), so we only add the platform and
+        # build-tools this project targets. The android-actions/setup-android
+        # action is intentionally avoided: it tries to install the retired
+        # "tools" package, which Google removed from the SDK repository, and
+        # therefore fails with "Failed to find package 'tools'".
+        run: |
+          set -euo pipefail
+          SDKMANAGER=""
+          for candidate in \
+            "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" \
+            "${ANDROID_HOME}/cmdline-tools/16.0/bin/sdkmanager" \
+            "${ANDROID_HOME}/tools/bin/sdkmanager"; do
+            if [ -x "${candidate}" ]; then
+              SDKMANAGER="${candidate}"
+              break
+            fi
+          done
+          if [ -z "${SDKMANAGER}" ]; then
+            SDKMANAGER="$(find "${ANDROID_HOME}" -name sdkmanager -type f -print -quit)"
+          fi
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          yes | "${SDKMANAGER}" --licenses > /dev/null 2>&1 || true
+          "${SDKMANAGER}" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Point Gradle at the SDK
+        run: echo "sdk.dir=${ANDROID_HOME}" > local.properties
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
