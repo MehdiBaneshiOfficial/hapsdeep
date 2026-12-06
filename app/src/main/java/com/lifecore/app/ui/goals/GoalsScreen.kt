@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.lifecore.app.R
 import com.lifecore.app.domain.model.DailyGoal
 import com.lifecore.app.domain.model.GoalDraft
+import com.lifecore.app.domain.time.toPersianDigits
 import com.lifecore.app.domain.usecase.ValidationError
 import com.lifecore.app.theme.LifeCoreDimens
 import com.lifecore.app.ui.common.ConfirmDeleteDialog
@@ -31,25 +32,29 @@ fun GoalsScreen(
     onDecrement: (DailyGoal) -> Unit,
     onToggle: (DailyGoal) -> Unit,
     modifier: Modifier = Modifier,
-    initialEditorOpen: Boolean = false,
 ) {
-    var editor by remember(initialEditorOpen) { mutableStateOf<GoalDraft?>(null) }
+    var editor by remember { mutableStateOf<GoalDraft?>(null) }
     var pendingDelete by remember { mutableStateOf<DailyGoal?>(null) }
+    var error by remember { mutableStateOf<ValidationError?>(null) }
 
-    if (initialEditorOpen && editor == null) {
-        LaunchedEffect(Unit) { editor = GoalDraft(date = date) }
-    }
     if (editor != null) {
         GoalEditorDialog(
             initial = editor,
             date = date,
+            errorMessage = error?.let(::goalErrorMessage),
             onSave = { draft ->
-                if (onSave(draft) == null) {
+                val result = onSave(draft)
+                if (result == null) {
                     editor = null
-                    onBackFromEditor()
+                    error = null
+                } else {
+                    error = result
                 }
             },
-            onDismiss = { editor = null },
+            onDismiss = {
+                editor = null
+                error = null
+            },
         )
     }
     if (pendingDelete != null) {
@@ -85,12 +90,23 @@ fun GoalsScreen(
                     top = LifeCoreDimens.ScreenPadding,
                 ),
             ) {
-                Text(stringResource(R.string.goals_title), style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    stringResource(R.string.goals_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                )
                 Text(
                     stringResource(R.string.goal_count, goals.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (error != null && editor == null) {
+                    Spacer(Modifier.height(LifeCoreDimens.TinySpacing))
+                    Text(
+                        goalErrorMessage(error!!),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Spacer(Modifier.height(LifeCoreDimens.ItemSpacing))
             }
             if (goals.isEmpty()) {
@@ -123,15 +139,18 @@ fun GoalsScreen(
     }
 }
 
-private fun onBackFromEditor() {
-    // Editor dismissal is local to this screen; navigation is unaffected.
+private fun goalErrorMessage(error: ValidationError): String = when (error) {
+    ValidationError.TITLE_REQUIRED -> "عنوان هدف را وارد کنید."
+    ValidationError.INVALID_TARGET -> "مقدار هدف باید بزرگ‌تر از صفر باشد."
+    ValidationError.INVALID_PROGRESS -> "مقدار پیشرفت معتبر نیست."
+    ValidationError.INVALID_TIME_RANGE -> "بازهٔ زمانی معتبر نیست."
 }
 
 private fun goalProgressLabel(goal: DailyGoal): String {
-    val digits = com.lifecore.app.domain.time.toPersianDigits
-    return if (goal.targetQuantity != null) {
-        "پیشرفت: ${digits(goal.currentProgress)} از ${digits(goal.targetQuantity)}"
+    val target = goal.targetQuantity
+    return if (target != null) {
+        "پیشرفت: ${toPersianDigits(goal.currentProgress)} از ${toPersianDigits(target)}"
     } else {
-        "پیشرفت: ${digits(goal.currentProgress)}"
+        "پیشرفت: ${toPersianDigits(goal.currentProgress)}"
     }
 }

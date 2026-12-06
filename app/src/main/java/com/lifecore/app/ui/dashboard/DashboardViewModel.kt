@@ -8,8 +8,12 @@ import com.lifecore.app.domain.model.Activity
 import com.lifecore.app.domain.model.ActivityStatus
 import com.lifecore.app.domain.model.DailyGoal
 import com.lifecore.app.domain.model.DashboardSummary
+import com.lifecore.app.domain.model.ActivityDraft
+import com.lifecore.app.domain.model.GoalDraft
 import com.lifecore.app.domain.time.TimeProvider
 import com.lifecore.app.domain.usecase.CalculateDashboardSummaryUseCase
+import com.lifecore.app.domain.usecase.ActivityValidator
+import com.lifecore.app.domain.usecase.GoalValidator
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
@@ -125,5 +129,46 @@ class DashboardViewModel(
 
     fun deleteGoal(goal: DailyGoal) {
         viewModelScope.launch { goalRepository.delete(goal) }
+    }
+
+    /** Returns null on success or the first validation error for the editor. */
+    fun saveActivity(draft: ActivityDraft): com.lifecore.app.domain.usecase.ValidationError? {
+        ActivityValidator.validate(draft)?.let { return it }
+        viewModelScope.launch {
+            val createdAt = if (draft.createdAt > 0) draft.createdAt else System.currentTimeMillis()
+            val item = Activity(
+                id = draft.id,
+                title = draft.title.trim(),
+                description = draft.description.trim(),
+                category = draft.category,
+                date = draft.date,
+                startMinute = draft.startMinute,
+                endMinute = draft.endMinute,
+                priority = draft.priority,
+                status = draft.status,
+                createdAt = createdAt,
+            )
+            if (draft.id == 0L) activityRepository.insert(item) else activityRepository.update(item)
+        }
+        return null
+    }
+
+    fun saveGoal(draft: GoalDraft): com.lifecore.app.domain.usecase.ValidationError? {
+        GoalValidator.validate(draft)?.let { return it }
+        viewModelScope.launch {
+            val createdAt = if (draft.createdAt > 0) draft.createdAt else System.currentTimeMillis()
+            val item = DailyGoal(
+                id = draft.id,
+                title = draft.title.trim(),
+                description = draft.description.trim(),
+                date = draft.date,
+                targetQuantity = draft.targetQuantity,
+                currentProgress = draft.currentProgress,
+                isCompleted = draft.isCompleted,
+                createdAt = createdAt,
+            )
+            if (draft.id == 0L) goalRepository.insert(item) else goalRepository.update(item)
+        }
+        return null
     }
 }

@@ -61,7 +61,7 @@ fun DashboardScreen(
         if (state.activities.isEmpty()) {
             item { EmptyState("هنوز فعالیتی برای امروز ثبت نشده است.") }
         } else {
-            items(state.activities, key = { it.id }) { activity ->
+            items(state.activities, key = { "activity-${it.id}" }) { activity ->
                 ActivityCard(
                     activity = activity,
                     onEdit = { onEditActivity(activity) },
@@ -82,7 +82,7 @@ fun DashboardScreen(
         if (state.goals.isEmpty()) {
             item { EmptyState("هنوز هدفی برای امروز ثبت نشده است.") }
         } else {
-            items(state.goals, key = { it.id }) { goal ->
+            items(state.goals, key = { "goal-${it.id}" }) { goal ->
                 GoalCard(
                     title = goal.title,
                     description = goal.description,

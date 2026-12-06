@@ -32,6 +32,7 @@ fun ActivityCard(
     onToggleCompleted: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
+    showActions: Boolean = true,
 ) {
     val (accent, _) = statusColors(activity.status)
     Card(
@@ -84,33 +85,35 @@ fun ActivityCard(
                     )
                 }
             }
-            IconButton(onClick = onToggleCompleted, modifier = Modifier.size(36.dp)) {
-                Icon(
-                    Icons.Filled.Check,
-                    contentDescription = stringResource(R.string.action_mark_completed),
-                    tint = if (activity.status == ActivityStatus.COMPLETED) {
-                        LocalStatusColors.current.completed
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                    },
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-            IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
-                Icon(
-                    Icons.Outlined.Edit,
-                    contentDescription = stringResource(R.string.action_edit),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-            IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                Icon(
-                    Icons.Outlined.Delete,
-                    contentDescription = stringResource(R.string.action_delete),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp),
-                )
+            if (showActions) {
+                IconButton(onClick = onToggleCompleted, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        Icons.Filled.Check,
+                        contentDescription = stringResource(R.string.action_mark_completed),
+                        tint = if (activity.status == ActivityStatus.COMPLETED) {
+                            LocalStatusColors.current.completed
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        },
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        Icons.Outlined.Edit,
+                        contentDescription = stringResource(R.string.action_edit),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        Icons.Outlined.Delete,
+                        contentDescription = stringResource(R.string.action_delete),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
             }
         }
     }

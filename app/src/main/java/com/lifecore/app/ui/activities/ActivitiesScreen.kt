@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.lifecore.app.R
 import com.lifecore.app.domain.model.Activity
 import com.lifecore.app.domain.model.ActivityDraft
+import com.lifecore.app.domain.model.toDraft
 import com.lifecore.app.domain.usecase.ValidationError
 import com.lifecore.app.theme.LifeCoreDimens
 import com.lifecore.app.ui.common.ActivityCard
@@ -33,12 +34,13 @@ fun ActivitiesScreen(
     var editor by remember { mutableStateOf<ActivityDraft?>(null) }
     var pendingDelete by remember { mutableStateOf<Activity?>(null) }
     var error by remember { mutableStateOf<ValidationError?>(null) }
+    val errorText = error?.let { validationMessage(it) }
 
     if (editor != null) {
         ActivityEditorDialog(
             initial = editor!!,
             date = date,
-            errorMessage = error?.let { validationMessage(it) },
+            errorMessage = errorText,
             onSave = { draft ->
                 val result = onSave(draft)
                 if (result == null) {
@@ -80,24 +82,6 @@ fun ActivitiesScreen(
                 .fillMaxSize()
                 .padding(padding),
         ) {
-            Column(
-                modifier = Modifier.padding(
-                    start = LifeCoreDimens.ScreenPadding,
-                    end = LifeCoreDimens.ScreenPadding,
-                    top = LifeCoreDimens.ScreenPadding,
-                ),
-            ) {
-                Text(
-                    stringResource(R.string.activities_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                Text(
-                    stringResource(R.string.activities_count, activities.size),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.height(LifeCoreDimens.ItemSpacing))
-            }
             if (activities.isEmpty()) {
                 EmptyState(stringResource(R.string.activities_empty))
             } else {
@@ -105,10 +89,18 @@ fun ActivitiesScreen(
                     contentPadding = PaddingValues(
                         start = LifeCoreDimens.ScreenPadding,
                         end = LifeCoreDimens.ScreenPadding,
+                        top = LifeCoreDimens.SmallSpacing,
                         bottom = 96.dp,
                     ),
                     verticalArrangement = Arrangement.spacedBy(LifeCoreDimens.ItemSpacing),
                 ) {
+                    item(key = "count") {
+                        Text(
+                            stringResource(R.string.activities_count, activities.size),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     items(activities, key = { it.id }) { activity ->
                         ActivityCard(
                             activity = activity,

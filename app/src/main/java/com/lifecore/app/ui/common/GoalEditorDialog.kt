@@ -16,6 +16,7 @@ import java.time.LocalDate
 fun GoalEditorDialog(
     initial: GoalDraft?,
     date: LocalDate,
+    errorMessage: String? = null,
     onSave: (GoalDraft) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -67,6 +68,13 @@ fun GoalEditorDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (errorMessage != null) {
+                    Text(
+                        errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
         },
         confirmButton = {
